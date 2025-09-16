@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+//#include "httplib.h"
 using namespace std;
 
 struct carsInfo{
@@ -76,8 +77,101 @@ class searchingClass{
     }
 
     void seats(int seats){
-
-        
+        int seatsArr[] = {5,5,5,5,5,7,7,7,5,5,4,4,2,4,4};
+        vector<int> Temp;
+        vector<int> tempLow;
+        vector<int> tempHigh;
+        int temp = 0;
+        int templow;
+        int temphigh;
+        for (int i = 0; i < 15; i++){
+            if(seats == seatsArr[i]){
+                temp = seatsArr[i];
+            }
+            else if(seats < seatsArr[i]){
+                int trial = 0;
+                if (trial == 0){
+                    temphigh = seatsArr[i];
+                    trial++;
+                }
+                else if(temphigh > seatsArr[i]){
+                    temphigh = seatsArr[i];
+                }
+            }
+            else if(seats > seatsArr[i]){
+                int trial = 0;
+                if(trial == 0){
+                    templow = seatsArr[i];
+                    trial++;
+                }
+                else if(templow < seatsArr[i]){
+                    templow = seatsArr[i];
+                }
+            }
+        }
+        for(int i = 0; i < 15; i++){
+            if(temp != 0){
+                if(temp == seatsArr[i]){
+                Temp.push_back(i);
+                }
+            }
+            else{
+                if(templow == seatsArr[i]){
+                    tempLow.push_back(i);
+                }
+                else if(temphigh == seatsArr[i]){
+                    tempHigh.push_back(i);
+                }
+            }
+        }
+        if(temp != 0){
+            int n = Temp.size();
+            for(int i = 0; i < n; i++){
+                cout << "Temp: "<< Temp[i] << endl;
+            }
+        }
+        else{
+            int n = tempLow.size();
+            int j = tempHigh.size();
+            for(int i = 0; i < j; i++){
+                    cout << "Temp high: " << tempHigh[i] << endl;
+            }
+            for(int i = 0; i < n; i++){
+                cout << "Temp low: " << tempLow[i] << endl;
+            }
+        }
+    }
+    void luxury(int luxury){
+        for (int i = 0; i < 3; i++){
+            if(luxury == 1){
+                cout << "Premium" << endl;
+                break;
+            }
+            else if(luxury == 2){
+                cout << "Moderate" << endl;
+                break;
+            }
+            else{
+                cout << "Low" << endl;
+                break;
+            }
+        }
+    }
+    void carType(int carstype){
+        for (int i = 0; i < 3; i++){
+           if(carstype == 1){
+                cout << "SUV" << endl;
+                break;
+            }
+            else if(carstype == 2){
+                cout << "Sedan" << endl;
+                break;
+            }
+            else{
+                cout << "Convertible" << endl;
+                break;
+            } 
+        }
     }
 };
 
@@ -97,37 +191,28 @@ class customerClass{
             cin >> budgetTemp;
             searchingClass b;
             b.budget(budgetTemp);
-
-
-
-
             break;
         case 2:
             int seatsTemp;
-            cout << "Enter the budget that you have: ";
+            cout << "Enter the seats that you want: ";
             cin >> seatsTemp;
             searchingClass s;
             s.seats(seatsTemp);
-
-
             break;
         case 3:
             cout << "There are three types of luxury: " << endl << "1. Premium" << endl << "2. Moderate" << endl << "3. Low" << endl << "Enter the number of the luxury: ";
             int luxuryTemp;
             cin >> luxuryTemp;
-            //searchingClass a;
-           // a.luxury(luxuryTemp);
-
-
+            searchingClass l;
+            l.luxury(luxuryTemp);
             break;
         case 4:
             cout << "We have three types of car: " << endl << "1. SUV" << endl << "2. Sedan" << endl << "3. Convertible" << endl << "Enter your number of choise: " ;
             int cartypeTemp;
             cin >> cartypeTemp;
-            //searchingClass a;
-           // a.carType(cartypeTemp);
-
-
+            searchingClass c;
+            c.carType(cartypeTemp);
+            break;
         default:
             cout << "Sorry we are still Working on more categories" << endl;
             break;
@@ -137,7 +222,7 @@ class customerClass{
 };
 
 //Shows which type of user getting in
-class access{
+class access {
     string registeredAs;
     public:
     access(){
@@ -194,5 +279,4 @@ int main (){
     access accessManager;
     accessManager.Sizing();
     accessManager.checking();
-
 }
